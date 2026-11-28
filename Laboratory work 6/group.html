@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Группа</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="no-aside">
+    <header>
+        <h1>Сайт</h1>
+    </header>
+    <nav>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="burger-btn" aria-label="Открыть меню">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="about.html">Обо мне</a></li>
+            <li><a href="friends.html">Друзья</a></li>
+            <li><a href="hobbies.html">Увлечения</a></li>
+            <li><a href="group.html">Группа</a></li>
+            <li><a href="sps.html">Мониторинг СПС</a></li>
+        </ul>
+    </nav>
+    <main>
+        <article>
+            <section>
+                <h2>О группе</h2>
+                <img src="images/group.png" alt="Картинка группы ПИЖ-6-о-26-2" width="200" height="200">
+            </section>
+            <section>
+                <h2>Студенты</h2>
+                <ul class="cards-grid">
+                    <li>Бакандила Изаак Давид Ле Руа</li>
+                    <li>Вдовыдченко Иван Андреевич</li>
+                    <li>Долгих Семен Евгеньевич</li>
+                    <li>Дрищев Кирилл Сергеевич</li>
+                    <li>Захаров Павел Андреевич</li>
+                    <li>Игнатова Анастасия Владимировна</li>
+                    <li>Магомадов Юсуп Муслимович</li>
+                    <li>Мирзаханян Артем Геннадьевич</li>
+                    <li>Мовзалевская Валентина Валентиновна</li>
+                    <li>Мойдунова Арууке Шекербековна</li>
+                    <li>Москвитин Владимир Русланович</li>
+                    <li>Павлючков Максим Анатольевич</li>
+                    <li>Панюков Алексей Юрьевич</li>
+                    <li>Попков Иван Алексеевич</li>
+                    <li>Путятин Игорь Николаевич</li>
+                    <li>Рамалданов Рустам Тельманович</li>
+                    <li>Сафонов Ярослав Витальевич</li>
+                    <li>Сологуб Андрей Алексеевич</li>
+                    <li>Спирянов Илья Вячеславович</li>
+                    <li>Стрелков Роман Викторович</li>
+                    <li>Тагиров Эдгар Накимович</li>
+                    <li>Тоев Умар Аюбович</li>
+                    <li>Тоторкулова Айхан Рашидовна</li>
+                    <li>Трушинский Степан Андреевич</li>
+                    <li>Тукаева Анастасия Маратовна</li>
+                    <li>Тюнин Кирилл Владиславович</li>
+                    <li>Фальчиков Максим Сергеевич</li>
+                    <li>Шальнев Георгий Сергеевич</li>
+                </ul>
+            </section>
+            <section>
+                <h2>Расписание занятий группы ПИЖ-6-о-26-2</h2>
+                <div class="table-wrapper">
+                    <table class="styled-table">
+                        <caption>Учебное расписание (фрагмент)</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">День недели</th>
+                                <th scope="col">Время</th>
+                                <th scope="col">Дисциплина</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td rowspan="2"><strong>Понедельник</strong></td>
+                                <td>08:00 – 9:30</td>
+                                <td>Введение во frontend-разработку (Лекция)</td>
+                            </tr>
+                            <tr>
+                                <td>9:40 – 11:10</td>
+                                <td>Введение во frontend-разработку (Лаб. работа)</td>
+                            </tr>
+                            <tr>
+                                <td rowspan="2"><strong>Среда</strong></td>
+                                <td>11:20 – 12:50</td>
+                                <td>Архитектура сложных программных систем</td>
+                            </tr>
+                            <tr>
+                                <td>13:20 – 14:50</td>
+                                <td>Технологии разработки ПО</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section>
+                <h2>Регистрация нового участника группы</h2>
+                <form action="#" method="post" enctype="multipart/form-data" class="styled-form">
+                    <fieldset>
+                        <legend>Личные данные студента</legend>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="reg-fname">Имя:</label>
+                                <input type="text" id="reg-fname" name="first_name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-lname">Фамилия:</label>
+                                <input type="text" id="reg-lname" name="last_name" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="reg-bdate">Дата рождения:</label>
+                                <input type="date" id="reg-bdate" name="birth_date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-country">Страна:</label>
+                                <select id="reg-country" name="country" required>
+                                    <option value="ru" selected>Россия</option>
+                                    <option value="by">Беларусь</option>
+                                    <option value="kz">Казахстан</option>
+                                    <option value="am">Армения</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <span>Пол:</span>
+                            <div class="radio-group">
+                                <label class="custom-control">
+                                    <input type="radio" name="gender" value="female" checked>
+                                    <span>Женский</span>
+                                </label>
+                                <label class="custom-control">
+                                    <input type="radio" name="gender" value="male">
+                                    <span>Мужской</span>
+                                </label>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Учётные данные и профиль</legend>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="reg-pass">Пароль (мин. 6 символов):</label>
+                                <input type="password" id="reg-pass" name="password" minlength="6" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-pass-confirm">Подтверждение пароля:</label>
+                                <input type="password" id="reg-pass-confirm" name="password_confirm" minlength="6"
+                                    required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reg-photo">Загрузка фотографии профиля:</label>
+                            <input type="file" id="reg-photo" name="avatar" accept="image/*">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reg-readonly">Учебная группа (только чтение):</label>
+                            <input type="text" id="reg-readonly" value="ПИЖ-6-о-26-2" readonly>
+                        </div>
+
+                        <label class="custom-control">
+                            <input type="checkbox" name="terms" required>
+                            <span>Я принимаю правила информационной системы СКФУ</span>
+                        </label>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Зарегистрироваться</button>
+                            <button type="reset" class="btn-secondary">Очистить форму</button>
+                        </div>
+                    </fieldset>
+                </form>
+            </section>
+        </article>
+    </main>
+    <footer>
+        <p>СКФУ 2026</p>
+    </footer>
+</body>
+
+</html>
