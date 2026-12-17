@@ -1,0 +1,1357 @@
+/* Переменные многослойных теней и палитры */
+:root {
+    --primary-color: #007acc;
+    --primary-hover: #005999;
+    --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.08);
+    --shadow-md: 0 6px 16px rgba(15, 23, 42, 0.12), 0 2px 4px rgba(15, 23, 42, 0.06);
+    --shadow-lg: 0 14px 28px rgba(0, 122, 204, 0.18), 0 6px 12px rgba(15, 23, 42, 0.1);
+}
+
+/* Ключевые кадры анимаций (@keyframes) */
+@keyframes page-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gradient-shift {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes data-flow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 200% 50%;
+    }
+}
+
+@keyframes alarm-pulse {
+
+    0%,
+    100% {
+        background-color: #fee2e2;
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.65);
+        transform: scale(1);
+    }
+
+    50% {
+        background-color: #fecaca;
+        box-shadow: 0 0 0 8px rgba(220, 53, 69, 0);
+        transform: scale(1.04);
+    }
+}
+
+@keyframes row-highlight {
+
+    0%,
+    100% {
+        background-color: rgba(220, 53, 69, 0.1);
+    }
+
+    50% {
+        background-color: rgba(220, 53, 69, 0.24);
+    }
+}
+
+/* Градиент, анимированный фон, тень текста и псевдоэлемент в шапке */
+header {
+    background: linear-gradient(135deg, #1e1e24 0%, #0f2942 50%, #005999 100%);
+    background-size: 200% 200%;
+    animation: gradient-shift 12s ease infinite;
+    box-shadow: var(--shadow-md);
+    position: relative;
+}
+
+header::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #007acc, #38bdf8, #2ecc71);
+}
+
+header h1 {
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* Переходы, градиент и псевдоэлемент для пунктов навигации */
+nav a {
+    position: relative;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+nav a::after {
+    content: "→";
+    position: absolute;
+    right: 0.75rem;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+nav a:hover {
+    background: linear-gradient(90deg, var(--primary-color), var(--primary-hover));
+    color: #ffffff;
+    transform: translateX(4px);
+    box-shadow: 0 4px 10px rgba(0, 122, 204, 0.25);
+}
+
+nav a:hover::after {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Карточки друзей (базовый уровень: тень, градиент, scale) */
+.friends-flex li {
+    background: linear-gradient(135deg, var(--card-bg) 0%, var(--block-bg) 100%);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    will-change: transform;
+}
+
+.friends-flex li:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Карточки увлечений (3D-перспектива и верхняя полоса ::before) */
+.cards-grid {
+    perspective: 900px;
+}
+
+.cards-grid li {
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    will-change: transform;
+}
+
+.cards-grid li::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #007acc, #38bdf8);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+}
+
+.cards-grid li:hover {
+    transform: scale(1.05) rotateX(3deg) rotateY(-3deg);
+    box-shadow: var(--shadow-lg);
+}
+
+.cards-grid li:hover::before {
+    transform: scaleX(1);
+}
+
+/* Кнопки форм: градиент, тень и состояния :hover, :focus, :active */
+.btn-primary {
+    background: linear-gradient(135deg, #007acc 0%, #005999 100%);
+    color: #ffffff;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    will-change: transform;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 6px 14px rgba(0, 122, 204, 0.35);
+    filter: brightness(1.08);
+}
+
+.btn-primary:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 122, 204, 0.4);
+}
+
+.btn-primary:active {
+    transform: scale(0.97);
+}
+
+/* Визуализация архитектурных слоёв, потоков данных и телеметрии (sps.html) */
+.sps-layer-card {
+    background: linear-gradient(145deg, rgba(0, 122, 204, 0.12), var(--card-bg));
+    box-shadow: var(--shadow-sm);
+    animation: page-fade-in 0.6s ease-out backwards;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.sps-layer-card:hover {
+    transform: translateY(-6px) rotateX(4deg);
+    box-shadow: var(--shadow-lg);
+}
+
+.data-flow-pipe::before {
+    content: "";
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #007acc, #38bdf8, #2ecc71, #007acc);
+    background-size: 200% 100%;
+    animation: data-flow 2.5s linear infinite;
+}
+
+.row-alarm {
+    background-color: rgba(220, 53, 69, 0.12) !important;
+    animation: row-highlight 2.2s ease-in-out infinite;
+}
+
+.badge-alarm {
+    background-color: #fee2e2;
+    color: #991b1b;
+    animation: alarm-pulse 1.5s ease-in-out infinite;
+    will-change: transform, box-shadow;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+:root {
+    --bg-color: #f4f6f9;
+    --text-color: #2c3e50;
+    --primary-color: #007acc;
+    --primary-hover: #005999;
+    --visited-color: #6f42c1;
+    --header-bg: #1e1e24;
+    --header-text: #ffffff;
+    --block-bg: #ffffff;
+    --card-bg: #f8fafc;
+    --border-color: #d1d5db;
+    --important-color: #dc3545;
+    --highlight-bg: #fff3cd;
+    --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.08);
+    --shadow-md: 0 6px 16px rgba(15, 23, 42, 0.12), 0 2px 4px rgba(15, 23, 42, 0.06);
+    --shadow-lg: 0 14px 28px rgba(0, 122, 204, 0.18), 0 6px 12px rgba(15, 23, 42, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-color: #121417;
+        --text-color: #e2e8f0;
+        --primary-color: #38bdf8;
+        --primary-hover: #0284c7;
+        --header-bg: #0f172a;
+        --block-bg: #1e293b;
+        --card-bg: #0f172a;
+        --border-color: #334155;
+        --highlight-bg: #422006;
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+        --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.45);
+        --shadow-lg: 0 14px 28px rgba(56, 189, 248, 0.22);
+    }
+}
+
+/* === Ключевые кадры анимаций (@keyframes) === */
+@keyframes page-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gradient-shift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes data-flow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 200% 50%;
+    }
+}
+
+@keyframes alarm-pulse {
+
+    0%,
+    100% {
+        background-color: #fee2e2;
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.65);
+        transform: scale(1);
+    }
+
+    50% {
+        background-color: #fecaca;
+        box-shadow: 0 0 0 8px rgba(220, 53, 69, 0);
+        transform: scale(1.04);
+    }
+}
+
+@keyframes row-highlight {
+
+    0%,
+    100% {
+        background-color: rgba(220, 53, 69, 0.1);
+    }
+
+    50% {
+        background-color: rgba(220, 53, 69, 0.24);
+    }
+}
+
+@keyframes value-update {
+
+    0%,
+    100% {
+        transform: scale(1);
+        color: #991b1b;
+    }
+
+    50% {
+        transform: scale(1.08);
+        color: #dc3545;
+    }
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    padding: 1.25rem;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 20% 1fr 22%;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "header header header"
+        "nav    main   aside"
+        "footer footer footer";
+    gap: 1.25rem;
+}
+
+body.no-aside {
+    grid-template-areas:
+        "header header header"
+        "nav    main   main"
+        "footer footer footer";
+}
+
+/* Градиент, тень и анимированный фон шапки */
+header {
+    grid-area: header;
+    background: linear-gradient(135deg, #1e1e24 0%, #0f2942 50%, #005999 100%);
+    background-size: 200% 200%;
+    animation: gradient-shift 12s ease infinite;
+    color: var(--header-text);
+    padding: 1.25rem 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+}
+
+header::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #007acc, #38bdf8, #2ecc71);
+}
+
+header h1 {
+    color: var(--header-text);
+    margin-bottom: 0;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+nav {
+    grid-area: nav;
+    background-color: var(--block-bg);
+    padding: 0.95rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    height: fit-content;
+    box-shadow: var(--shadow-sm);
+    animation: page-fade-in 0.45s ease-out;
+}
+
+.menu-toggle,
+.burger-btn {
+    display: none;
+}
+
+nav ul {
+    list-style-type: none;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+nav a {
+    display: block;
+    position: relative;
+    color: var(--text-color);
+    font-weight: bold;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.375rem;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+nav a::after {
+    content: "→";
+    position: absolute;
+    right: 0.75rem;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+nav a:hover {
+    background: linear-gradient(90deg, var(--primary-color), var(--primary-hover));
+    color: var(--header-text);
+    text-decoration: none;
+    transform: translateX(4px);
+    box-shadow: 0 4px 10px rgba(0, 122, 204, 0.25);
+}
+
+nav a:hover::after {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+nav a:visited {
+    color: var(--text-color);
+}
+
+nav a:visited:hover {
+    color: var(--header-text);
+}
+
+/* Единая анимация появления контента (имитация SPA-перехода) */
+main {
+    grid-area: main;
+    background-color: var(--block-bg);
+    padding: 1.25rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    min-width: 0;
+    box-shadow: var(--shadow-sm);
+    animation: page-fade-in 0.5s ease-out;
+    will-change: transform, opacity;
+}
+
+aside {
+    grid-area: aside;
+    background: linear-gradient(180deg, var(--card-bg) 0%, var(--block-bg) 100%);
+    padding: 0.95rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    height: fit-content;
+    box-shadow: var(--shadow-sm);
+    animation: page-fade-in 0.55s ease-out;
+}
+
+footer {
+    grid-area: footer;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #cbd5e1;
+    text-align: center;
+    padding: 0.95rem;
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow-sm);
+}
+
+footer p {
+    text-align: center;
+    margin-bottom: 0;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 0.8rem;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 0.3rem;
+}
+
+h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+}
+
+p {
+    text-align: justify;
+    margin-bottom: 1rem;
+}
+
+ul {
+    list-style-type: square;
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+ol {
+    list-style-type: decimal;
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+li {
+    margin-bottom: 0.5rem;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+a:visited {
+    color: var(--visited-color);
+}
+
+a:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+#system-title {
+    letter-spacing: 0.5px;
+    border-left: 4px solid var(--primary-color);
+    padding-left: 0.75rem;
+}
+
+.status-ok {
+    color: #16a34a;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.status-ok::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #16a34a;
+    box-shadow: 0 0 6px #16a34a;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0.625rem 0;
+    border-radius: 0.375rem;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+img:hover {
+    transform: scale(1.03);
+    box-shadow: var(--shadow-md);
+}
+
+article {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.index-flex-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.index-flex-row section {
+    flex: 1 1 240px;
+    background: linear-gradient(145deg, var(--card-bg), var(--block-bg));
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    padding: 0.95rem;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.index-flex-row section:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 1.25rem;
+    align-items: start;
+}
+
+/* Карточки друзей с тенью, градиентом и масштабированием при наведении */
+.friends-flex {
+    list-style-type: none;
+    margin-left: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.friends-flex li {
+    flex: 1 1 200px;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: linear-gradient(135deg, var(--card-bg) 0%, var(--block-bg) 100%);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    padding: 0.625rem 0.95rem;
+    margin-bottom: 0;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    will-change: transform;
+}
+
+.friends-flex li:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color);
+}
+
+/* Карточки увлечений с 3D-перспективой и верхней градиентной полосой */
+.cards-grid {
+    list-style-type: none;
+    margin-left: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 1rem;
+    perspective: 900px;
+}
+
+.cards-grid li {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--card-bg) 0%, var(--block-bg) 100%);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    padding: 0.85rem;
+    margin-bottom: 0;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    will-change: transform;
+}
+
+.cards-grid li::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #007acc, #38bdf8);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+}
+
+.cards-grid li:hover {
+    transform: scale(1.05) rotateX(3deg) rotateY(-3deg);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color);
+}
+
+.cards-grid li:hover::before {
+    transform: scaleX(1);
+}
+
+/* === Схема архитектуры и потоков данных на странице sps.html === */
+.sps-architecture-scheme {
+    perspective: 1000px;
+    margin-top: 1rem;
+}
+
+.sps-layers-grid {
+    display: flex;
+    align-items: stretch;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.sps-layer-card {
+    flex: 1 1 200px;
+    position: relative;
+    border: 1px solid var(--border-color);
+    border-top: 4px solid var(--primary-color);
+    border-radius: 0.5rem;
+    padding: 0.95rem;
+    box-shadow: var(--shadow-sm);
+    animation: page-fade-in 0.6s ease-out backwards;
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    will-change: transform;
+}
+
+.sps-layer-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.sps-layer-card:nth-child(3) {
+    animation-delay: 0.25s;
+}
+
+.sps-layer-card:nth-child(5) {
+    animation-delay: 0.4s;
+}
+
+.layer-federal {
+    background: linear-gradient(145deg, rgba(0, 122, 204, 0.12), var(--card-bg));
+    border-top-color: #005999;
+}
+
+.layer-regional {
+    background: linear-gradient(145deg, rgba(56, 189, 248, 0.12), var(--card-bg));
+    border-top-color: #007acc;
+}
+
+.layer-nodes {
+    background: linear-gradient(145deg, rgba(16, 185, 129, 0.12), var(--card-bg));
+    border-top-color: #16a34a;
+}
+
+.sps-layer-card:hover {
+    transform: translateY(-6px) rotateX(4deg);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Анимированный канал потока данных между слоями СПС */
+.data-flow-pipe {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 115px;
+    padding: 0.25rem;
+    text-align: center;
+}
+
+.data-flow-pipe::before {
+    content: "";
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #007acc, #38bdf8, #2ecc71, #007acc);
+    background-size: 200% 100%;
+    animation: data-flow 2.5s linear infinite;
+    box-shadow: 0 0 8px rgba(0, 122, 204, 0.35);
+    margin-bottom: 0.3rem;
+}
+
+.data-flow-pipe span {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.important {
+    color: var(--important-color);
+    font-weight: bold;
+}
+
+.highlight {
+    background-color: var(--highlight-bg);
+    padding: 0.125rem 0.25rem;
+    border-radius: 0.125rem;
+}
+
+blockquote {
+    font-style: italic;
+    padding: 0.75rem 1.25rem;
+    margin: 1rem 0;
+    background: linear-gradient(90deg, rgba(0, 122, 204, 0.08), var(--card-bg));
+    border-left: 4px solid var(--primary-color);
+    border-radius: 0 0.375rem 0.375rem 0;
+    box-shadow: var(--shadow-sm);
+}
+
+dl {
+    margin-bottom: 1rem;
+    background-color: var(--card-bg);
+    padding: 0.95rem;
+    border-radius: 0.375rem;
+    box-shadow: var(--shadow-sm);
+}
+
+dt {
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-top: 0.3rem;
+}
+
+dd {
+    margin-left: 1.25rem;
+    margin-bottom: 0.625rem;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 0.375rem;
+    box-shadow: var(--shadow-sm);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+}
+
+th,
+td {
+    border: 1px solid var(--border-color);
+    padding: 0.625rem 0.75rem;
+    text-align: left;
+}
+
+th {
+    background-color: #e2e8f0;
+    color: #1e293b;
+    font-weight: bold;
+}
+
+.styled-form fieldset {
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow-sm);
+}
+
+.styled-form legend {
+    font-weight: bold;
+    color: var(--primary-color);
+    padding: 0 0.5rem;
+    font-size: 1.05rem;
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.form-row .form-group {
+    flex: 1 1 220px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-bottom: 1rem;
+}
+
+.form-group label,
+.form-group>span {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.styled-form input[type="text"],
+.styled-form input[type="email"],
+.styled-form input[type="password"],
+.styled-form input[type="number"],
+.styled-form input[type="date"],
+.styled-form input[type="file"],
+.styled-form select,
+.styled-form textarea {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text-color);
+    background-color: var(--block-bg);
+    border: 1.5px solid var(--border-color);
+    border-radius: 0.375rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.styled-form input:hover:not(:disabled),
+.styled-form select:hover:not(:disabled),
+.styled-form textarea:hover:not(:disabled) {
+    border-color: var(--primary-color);
+}
+
+.styled-form input:focus,
+.styled-form select:focus,
+.styled-form textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 122, 204, 0.25);
+}
+
+.styled-form input:disabled,
+.styled-form input[readonly] {
+    background-color: #e2e8f0;
+    color: #64748b;
+    cursor: not-allowed;
+    border-style: dashed;
+}
+
+.styled-form input:not(:placeholder-shown):invalid {
+    border-color: var(--important-color);
+}
+
+.radio-group {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    margin-top: 0.25rem;
+}
+
+.custom-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    margin-bottom: 0.75rem;
+    font-weight: normal;
+}
+
+.custom-control input[type="checkbox"],
+.custom-control input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    border: 2px solid var(--primary-color);
+    background-color: var(--block-bg);
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.custom-control input[type="checkbox"] {
+    border-radius: 0.25rem;
+}
+
+.custom-control input[type="radio"] {
+    border-radius: 50%;
+}
+
+.custom-control input[type="checkbox"]:checked {
+    background-color: var(--primary-color);
+}
+
+.custom-control input[type="checkbox"]:checked::before {
+    content: "✓";
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.custom-control input[type="radio"]:checked::before {
+    content: "";
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+}
+
+.form-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+}
+
+/* Кнопки форм с градиентом, тенью и состояниями :hover, :focus, :active */
+.btn-primary,
+.btn-secondary {
+    padding: 0.65rem 1.25rem;
+    font-size: 0.95rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    will-change: transform;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #007acc 0%, #005999 100%);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 6px 14px rgba(0, 122, 204, 0.35);
+    filter: brightness(1.08);
+}
+
+.btn-primary:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 122, 204, 0.4);
+}
+
+.btn-primary:active {
+    transform: scale(0.97);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+    color: #ffffff;
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 6px 14px rgba(71, 85, 105, 0.35);
+}
+
+.btn-secondary:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.4);
+}
+
+.btn-secondary:active {
+    transform: scale(0.97);
+}
+
+.inline-form {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.inline-form input {
+    max-width: 300px;
+}
+
+.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+}
+
+.styled-table caption {
+    caption-side: top;
+    font-weight: bold;
+    text-align: left;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+
+.styled-table tfoot td {
+    background-color: #e2e8f0;
+    color: #1e293b;
+    font-weight: bold;
+}
+
+.styled-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.styled-table tbody tr:hover {
+    background-color: rgba(0, 122, 204, 0.06);
+}
+
+/* Анимации телеметрии и индикации критических состояний */
+.row-alarm {
+    background-color: rgba(220, 53, 69, 0.12) !important;
+    animation: row-highlight 2.2s ease-in-out infinite;
+}
+
+.value-changed {
+    font-weight: bold;
+    display: inline-block;
+    animation: value-update 1.6s ease-in-out infinite;
+}
+
+.badge-normal,
+.badge-alarm {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.badge-normal {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.badge-alarm {
+    background-color: #fee2e2;
+    color: #991b1b;
+    animation: alarm-pulse 1.5s ease-in-out infinite;
+    will-change: transform, box-shadow;
+}
+
+.filter-controls input[type="radio"] {
+    display: none;
+}
+
+.filter-tab {
+    display: inline-block;
+    padding: 0.4rem 0.9rem;
+    margin-right: 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.375rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background-color: var(--card-bg);
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.filter-tab:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-1px);
+}
+
+#filter-all:checked~label[for="filter-all"],
+#filter-alarm:checked~label[for="filter-alarm"] {
+    background: linear-gradient(135deg, #007acc, #005999);
+    color: #ffffff;
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-sm);
+}
+
+#filter-alarm:checked~.table-wrapper .row-normal {
+    display: none;
+}
+
+@media screen and (max-width: 1023px) {
+
+    body,
+    body.no-aside {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "nav"
+            "main"
+            "aside"
+            "footer";
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    h1 {
+        font-size: 1.75rem;
+    }
+
+    h2 {
+        font-size: 1.35rem;
+    }
+
+    .burger-btn {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 2rem;
+        height: 1.5rem;
+        cursor: pointer;
+    }
+
+    .burger-btn span {
+        display: block;
+        height: 3px;
+        width: 100%;
+        background-color: var(--primary-color);
+        border-radius: 2px;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    nav ul {
+        display: none;
+        flex-direction: column;
+        margin-top: 0.75rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .menu-toggle:checked~ul {
+        display: flex;
+        animation: page-fade-in 0.3s ease-out;
+    }
+
+    .menu-toggle:checked+.burger-btn span:nth-child(1) {
+        transform: translateY(10.5px) rotate(45deg);
+    }
+
+    .menu-toggle:checked+.burger-btn span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle:checked+.burger-btn span:nth-child(3) {
+        transform: translateY(-10.5px) rotate(-45deg);
+    }
+
+    .index-flex-row section:first-child {
+        order: 2;
+    }
+
+    .index-flex-row section:last-child {
+        order: 1;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    html {
+        font-size: 14px;
+    }
+
+    body,
+    body.no-aside {
+        padding: 0.625rem;
+        gap: 0.75rem;
+    }
+
+    header,
+    main,
+    nav,
+    footer {
+        padding: 0.75rem;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.25rem;
+    }
+
+    p {
+        text-align: left;
+    }
+
+    aside {
+        display: none;
+    }
+
+    .about-grid,
+    .cards-grid,
+    .sps-layers-grid {
+        flex-direction: column;
+        grid-template-columns: 1fr;
+    }
+
+    .data-flow-pipe {
+        min-width: 100%;
+        padding: 0.5rem 0;
+    }
+
+    .friends-flex {
+        flex-direction: column;
+    }
+
+    .adaptive-table thead {
+        display: none;
+    }
+
+    .adaptive-table,
+    .adaptive-table tbody,
+    .adaptive-table tr,
+    .adaptive-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .adaptive-table tr {
+        margin-bottom: 1rem;
+        border: 1px solid var(--border-color);
+        border-radius: 0.375rem;
+        background-color: var(--card-bg);
+        padding: 0.5rem;
+    }
+
+    .adaptive-table td {
+        border: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 0.4rem 0.2rem;
+    }
+
+    .adaptive-table td:last-child {
+        border-bottom: none;
+    }
+
+    .adaptive-table td::before {
+        content: attr(data-label) ": ";
+        font-weight: bold;
+        color: var(--primary-color);
+        display: block;
+    }
+}

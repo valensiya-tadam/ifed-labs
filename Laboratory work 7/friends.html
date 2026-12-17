@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Друзья</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="no-aside">
+    <header>
+        <h1>Сайт</h1>
+    </header>
+    <nav>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="burger-btn" aria-label="Открыть меню">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="about.html">Обо мне</a></li>
+            <li><a href="friends.html">Друзья</a></li>
+            <li><a href="hobbies.html">Увлечения</a></li>
+            <li><a href="group.html">Группа</a></li>
+            <li><a href="sps.html">Мониторинг СПС</a></li>
+        </ul>
+    </nav>
+    <main>
+        <article>
+            <section>
+                <h2>Мои друзья</h2>
+                <h3>Список</h3>
+                <ul class="friends-flex">
+                    <li>
+                        <img src="images/friend.png" alt="Иконка друга Вари" width="50" height="50">
+                        <span>Варя - Компьютерные игры</span>
+                    </li>
+                    <li>
+                        <img src="images/friend.png" alt="Иконка друга Насти" width="50" height="50">
+                        <span>Настя - Танцы</span>
+                    </li>
+                    <li>
+                        <img src="images/friend.png" alt="Иконка друга Ани" width="50" height="50">
+                        <span>Аня - Настольный теннис</span>
+                    </li>
+                </ul>
+            </section>
+            <section>
+                <h2>Контактный справочник</h2>
+                <div class="table-wrapper">
+                    <table class="styled-table">
+                        <caption>Контакты друзей</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Имя</th>
+                                <th scope="col">Телефон</th>
+                                <th scope="col">Email</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Варя</td>
+                                <td>+7 (918) 111-22-33</td>
+                                <td>varya.games@example.ru</td>
+                            </tr>
+                            <tr>
+                                <td>Настя</td>
+                                <td>+7 (928) 444-55-66</td>
+                                <td>nastya.dance@example.ru</td>
+                            </tr>
+                            <tr>
+                                <td>Аня</td>
+                                <td>+7 (962) 777-88-99</td>
+                                <td>anya.tennis@example.ru</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </article>
+    </main>
+    <footer>
+        <p>СКФУ 2026</p>
+    </footer>
+</body>
+
+</html>
