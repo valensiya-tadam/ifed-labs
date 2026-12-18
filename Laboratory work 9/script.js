@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const greetBtn = document.querySelector('#greet-btn');
     if (greetBtn) {
         greetBtn.addEventListener('click', () => {
-            alert('Добро пожаловать на портал мониторинга СПС «Альт Инфраструктура»!');
+            alert('Добро пожаловать на мой веб-сайт');
         });
     }
 
