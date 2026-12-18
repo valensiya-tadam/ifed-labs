@@ -18,5 +18,5 @@
 HTML5, CSS3 (Grid, Flexbox, медиазапросы, тёмная тема, тени, градиенты, 3D-трансформации, `@keyframes`), JavaScript (DOM, события, `localStorage`, `IntersectionObserver`), Git, GitHub Pages, GitHub Actions, SEO (`robots.txt`, `sitemap.xml`).
 
 ## Локальный запуск
-1. Склонировать репозиторий: `git clone https://github.com`
+1. Склонировать репозиторий: `git clone https://github.com/valensiya-tadam/ifed-labs.git`
 2. Открыть `Laboratory work 9/index.html` в браузере.
